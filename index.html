@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light" style=""><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FBG State Planning Prototype - Case Study</title>
+    <style>
+      body {
+        max-width: 900px;
+        margin: 0 auto;
+        padding: 40px 80px;
+        font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+        line-height: 1.6;
+        color: #333;
+        background-color: #fff;
+        box-sizing: border-box;
+      }
+
+      h1,
+      h2,
+      h3,
+      h4 {
+        color: #1a1a1a;
+        margin-top: 0;
+      }
+
+      h1 {
+        font-size: 28px;
+        font-weight: 600;
+        margin-bottom: 8px;
+      }
+
+      h2 {
+        font-size: 20px;
+        font-weight: 500;
+        margin-bottom: 16px;
+        color: #444;
+      }
+
+      h3 {
+        font-size: 18px;
+        font-weight: 600;
+        margin-bottom: 12px;
+      }
+
+      h4 {
+        font-size: 14px;
+        font-weight: 600;
+        margin-bottom: 8px;
+        color: #1a1a1a;
+      }
+
+      p,
+      li {
+        font-size: 14px;
+        color: #333;
+        margin-bottom: 12px;
+      }
+
+      li {
+        margin-bottom: 8px;
+      }
+
+      .header {
+        text-align: center;
+        margin-bottom: 40px;
+        border-bottom: 1px solid #e5e5e5;
+        padding-bottom: 24px;
+      }
+
+      .brand-line {
+        font-size: 12px;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        color: #666;
+        margin-bottom: 12px;
+        font-weight: 600;
+      }
+
+      .subtitle {
+        font-size: 18px;
+        color: #444;
+        margin-bottom: 8px;
+      }
+
+      .tagline {
+        font-size: 14px;
+        color: #666;
+        font-style: italic;
+      }
+
+      /* Navigation Tabs Simulation */
+      .nav-tabs {
+        display: flex;
+        justify-content: center;
+        gap: 24px;
+        margin-top: 24px;
+        padding-top: 16px;
+        border-top: 1px solid #f0f0f0;
+      }
+
+      .nav-tab {
+        font-size: 13px;
+        color: #666;
+        text-decoration: none;
+        font-weight: 500;
+        padding: 4px 8px;
+        border-radius: 4px;
+      }
+
+      .nav-tab:hover {
+        color: #007bff;
+        background-color: #f8f9fa;
+      }
+
+      /* Sticky Nav Bar */
+      .sticky-nav {
+        position: sticky;
+        top: 0;
+        background: rgba(255, 255, 255, 0.95);
+        padding: 12px 0;
+        border-bottom: 1px solid #e5e5e5;
+        margin: 0 -80px 40px -80px;
+        z-index: 100;
+        display: flex;
+        justify-content: center;
+        gap: 32px;
+        backdrop-filter: blur(5px);
+      }
+
+      .sticky-nav a {
+        font-size: 13px;
+        color: #555;
+        text-decoration: none;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+      }
+
+      .sticky-nav a:hover {
+        color: #007bff;
+      }
+
+      /* Components */
+      .card {
+        border: 1px solid #e5e5e5;
+        border-radius: 8px;
+        padding: 24px;
+        background-color: #fff;
+        height: 100%;
+        box-sizing: border-box;
+        transition: box-shadow 0.2s ease;
+      }
+
+      .card:hover {
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+      }
+
+      .info-box {
+        background-color: #f8f9fa;
+        border: 1px solid #e9ecef;
+        border-radius: 8px;
+        padding: 20px;
+        margin-bottom: 24px;
+      }
+
+      .blue-box {
+        background-color: #e7f3ff;
+        border: 1px solid #bee5eb;
+        color: #0c5460;
+        border-radius: 8px;
+        padding: 20px;
+        margin-bottom: 24px;
+      }
+
+      .blue-box h3,
+      .blue-box h4,
+      .blue-box p {
+        color: #0c5460;
+      }
+
+      .amber-box {
+        background-color: #fff3cd;
+        border: 1px solid #ffeaa7;
+        color: #856404;
+        border-radius: 8px;
+        padding: 20px;
+        margin-bottom: 24px;
+      }
+
+      .amber-box p {
+        color: #856404;
+        margin: 0;
+      }
+
+      .dark-box {
+        background-color: #1a1a1a;
+        color: #fff;
+        border-radius: 8px;
+        padding: 24px;
+        margin-bottom: 24px;
+        text-align: center;
+      }
+
+      .dark-box p {
+        color: #fff;
+        font-size: 16px;
+        font-weight: 500;
+        margin: 0;
+      }
+
+      /* Layouts */
+      .grid-3 {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 20px;
+        margin-bottom: 24px;
+      }
+
+      .grid-2 {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 24px;
+        margin-bottom: 24px;
+      }
+
+      /* Section Styling */
+      .section {
+        margin-bottom: 64px;
+        scroll-margin-top: 80px;
+      }
+
+      .section-label {
+        display: inline-block;
+        font-size: 11px;
+        font-weight: 700;
+        color: #555;
+        background-color: #f0f0f0;
+        padding: 4px 12px;
+        border-radius: 12px;
+        margin-bottom: 12px;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+      }
+
+      .section-divider {
+        height: 1px;
+        background-color: #e5e5e5;
+        margin: 48px 0;
+        border: none;
+      }
+
+      /* Specific Elements */
+      .quote-attribution {
+        display: block;
+        margin-top: 8px;
+        font-style: italic;
+        font-size: 13px;
+        opacity: 0.8;
+      }
+
+      .stat-card {
+        text-align: center;
+        padding: 16px;
+        border: 1px solid #e5e5e5;
+        border-radius: 8px;
+        background-color: #fff;
+      }
+
+      .stat-text {
+        font-weight: 600;
+        color: #1a1a1a;
+        font-size: 15px;
+      }
+
+      .border-top-blue {
+        border-top: 4px solid #007bff;
+      }
+      .border-top-green {
+        border-top: 4px solid #28a745;
+      }
+      .border-top-purple {
+        border-top: 4px solid #6f42c1;
+      }
+
+      .border-left-blue {
+        border-left: 4px solid #007bff;
+      }
+      .border-left-green {
+        border-left: 4px solid #28a745;
+      }
+      .border-left-purple {
+        border-left: 4px solid #6f42c1;
+      }
+
+      /* Workflow Step Styles */
+      .workflow-step {
+        display: flex;
+        gap: 20px;
+        margin-bottom: 24px;
+        background: #fff;
+        border: 1px solid #e5e5e5;
+        border-radius: 8px;
+        padding: 20px;
+        align-items: flex-start;
+      }
+
+      .step-number {
+        flex-shrink: 0;
+        width: 40px;
+        height: 40px;
+        background-color: #007bff;
+        color: white;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 600;
+        font-size: 18px;
+      }
+
+      .step-content {
+        flex-grow: 1;
+      }
+
+      .footer {
+        border-top: 1px solid #e5e5e5;
+        padding-top: 24px;
+        font-size: 12px;
+        color: #999;
+        text-align: center;
+      }
+
+      /* Print optimizations */
+      @media print {
+        body {
+          padding: 0;
+          max-width: 100%;
+        }
+        .sticky-nav {
+          display: none;
+        }
+        .card,
+        .workflow-step {
+          break-inside: avoid;
+        }
+      }
+    </style>
+  </head>
+  <body style="">
+    <div class="sticky-nav">
+      <a href="#problem">01 Problem</a>
+      <a href="#solution">02 Solution</a>
+      <a href="#how-it-works">03 How It Works</a>
+      <a href="#proof">04 Proof</a>
+    </div>
+
+    <div class="header">
+      <div class="brand-line">Fanatics Betting &amp; Gaming</div>
+      <h1>FBG State Planning Prototype</h1>
+      <div class="subtitle">Case Study: From Execution to Executive Decision System</div>
+      <div class="tagline">Evidence of 1→2 system building — not a status report</div>
+      <div style="margin-top: 16px; font-size: 13px; color: #999">Prepared for Jamie &nbsp;·&nbsp; March 2026</div>
+    </div>
+
+    <!-- SECTION 01: PROBLEM -->
+    <div id="problem" class="section">
+      <span class="section-label">01 — Problem</span>
+      <h2>Noisy, Fragmented State Planning — The Gap You Named</h2>
+
+      <div class="amber-box">
+        <p style="font-size: 16px; font-style: italic">
+          "We get a little bit lost in this black box explanation to execs."
+        </p>
+        <span class="quote-attribution">— Jamie [Interview]</span>
+      </div>
+
+      <h3 style="margin-top: 32px; margin-bottom: 16px; font-weight: 500; color: #666">
+        What the current state looks like across three dimensions
+      </h3>
+
+      <div class="grid-3">
+        <div class="card">
+          <h4>Fragmented views</h4>
+          <p>
+            Finance, presidents, CMO, and sportsbook/casino teams each receive different decks with no single frame. PMG
+            runs performance, internal team runs brand, measurement splits across last-click, uplift studies, and an
+            early MMM build.
+          </p>
+        </div>
+        <div class="card">
+          <h4>Manual rebuild every cycle</h4>
+          <p>
+            Every state discussion starts from scratch — tax data, licensing status, promo noise, ecosystem nuance, and
+            PMG vs. in-house transition risk are reassembled manually before every planning conversation.
+          </p>
+        </div>
+        <div class="card">
+          <h4>System-level measurement gap</h4>
+          <p>
+            When leaders ask "how do we know it's actually working," the team returns channel-level answers — not
+            system-level answers. High-tax states like NY, PA, IL are easy to over- or under-invest in when organic vs.
+            paid is misread.
+          </p>
+        </div>
+      </div>
+
+      <div class="grid-3" style="margin-bottom: 32px">
+        <div class="stat-card">
+          <div class="stat-text">No single frame across 51 jurisdictions</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-text">PMG as system of record — not Fanatics</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-text">Channel answers to system questions</div>
+        </div>
+      </div>
+
+      <div class="info-box">
+        <h4>The three gaps you described</h4>
+        <ol style="margin: 0; padding-left: 20px; font-size: 14px; color: #333">
+          <li>Bring media in-house.</li>
+          <li>Tell a clear, non-black-box story up to presidents, finance, CMO.</li>
+          <li>Lead a large performance team moving from 'zero to one' into a market-leading system.</li>
+        </ol>
+      </div>
+    </div>
+
+    <hr class="section-divider">
+
+    <!-- SECTION 02: SOLUTION -->
+    <div id="solution" class="section">
+      <span class="section-label">02 — Solution</span>
+      <h2>The State Planning Prototype: A Single Frame Built Around Your Questions</h2>
+
+      <div class="blue-box">
+        <p style="font-size: 15px; font-weight: 500; margin: 0">
+          I built a scaffolding tool that codifies your three questions for every US state: can we operate here, what
+          are the economics, and how do we measure here.
+        </p>
+      </div>
+
+      <h3 style="margin-bottom: 20px">Three groups. One frame. Every state.</h3>
+
+      <div class="grid-3">
+        <div class="card border-top-blue">
+          <h4 style="color: #007bff">Group 1 — Access</h4>
+          <p style="font-weight: 600; margin-bottom: 8px">Can we operate here?</p>
+          <p>
+            Encodes legal status, licensing model, and iGaming access so the team never wastes time recommending tests
+            in states where Fanatics cannot meaningfully operate. Clears the table before economics or measurement are
+            discussed.
+          </p>
+        </div>
+        <div class="card border-top-green">
+          <h4 style="color: #28a745">Group 2 — Economics</h4>
+          <p style="font-weight: 600; margin-bottom: 8px">What are the economics?</p>
+          <p>
+            Makes tax band, handle tier, promo environment, and ecosystem leverage explicit — not buried in someone's
+            spreadsheet. Red-band states (NY, PA, IL) and high-promo mega states where paid is likely over-credited
+            become visible at a glance.
+          </p>
+        </div>
+        <div class="card border-top-purple">
+          <h4 style="color: #6f42c1">Group 3 — Measurement</h4>
+          <p style="font-weight: 600; margin-bottom: 8px">How do we measure here?</p>
+          <p>
+            Attribution continuity risk, MMM/geo-holdout suitability, and channel bias labels frame measurement design
+            at the state level — not just the channel level. Prime holdout states vs. MMM-only anchors are surfaced
+            before platform planning begins.
+          </p>
+        </div>
+      </div>
+
+      <div class="amber-box">
+        <p>
+          <strong>Scaffolding layer:</strong> This is explicitly NOT a commercial model. It is the scaffolding that
+          Christjan's commercial model, FanGraph, AppsFlyer/Snowflake, and MMM plug into as those inputs mature. The
+          intent is to unify decision logic first — then connect live data.
+        </p>
+        <p style="font-size: 13px; margin-top: 8px; opacity: 0.8">
+          <em>This speaks directly to where you are: still building Segment, LiveRamp, FanGraph, predicted LTV, and MMM
+            — you need structure before sophistication, and this scaffolding is designed for exactly that moment.</em>
+        </p>
+      </div>
+
+      <div class="grid-2">
+        <div class="info-box" style="margin-bottom: 0">
+          <h4 style="color: #666">Before</h4>
+          <p>
+            Each planning cycle, the team manually reassembles the same context. No shared view. Measurement
+            conversation happens after budget is set.
+          </p>
+        </div>
+        <div class="blue-box" style="margin-bottom: 0; background-color: #f0f7ff">
+          <h4 style="color: #007bff">After</h4>
+          <p>
+            Planning conversations start at the decision. One view of 51 jurisdictions, filtered to the planning
+            question, explicit tradeoffs in 20 minutes.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <hr class="section-divider">
+
+    <!-- SECTION 03: HOW IT WORKS -->
+    <div id="how-it-works" class="section">
+      <span class="section-label">03 — How It Works In Practice</span>
+      <h2>The 1→2 Leap</h2>
+
+      <div class="blue-box">
+        <p>
+          <strong>Scenario you'll recognize:</strong> "We're planning where to allocate against $300M as we move from
+          90/10 performance/brand to 50/50, deciding which states can absorb creative experimentation vs. which must
+          stay stable during the PMG handoff."
+        </p>
+      </div>
+
+      <!-- Workflow Steps -->
+      <div class="workflow-step">
+        <div class="step-number">1</div>
+        <div class="step-content">
+          <h4>Operability</h4>
+          <p style="margin: 0">
+            Filter to states that are Legal and Online live. Remove state-monopoly and limited tribal-only states. The
+            team only debates real options — no time wasted on states where Fanatics cannot compete.
+          </p>
+        </div>
+      </div>
+
+      <div class="workflow-step">
+        <div class="step-number">2</div>
+        <div class="step-content">
+          <h4>Economics</h4>
+          <p style="margin: 0">
+            Surface red-band, high-tax states (NY, PA, IL) and high-promo mega/major states where paid is likely
+            over-credited relative to ecosystem. Economics are explicit before budget is allocated.
+          </p>
+        </div>
+      </div>
+
+      <div class="workflow-step">
+        <div class="step-number">3</div>
+        <div class="step-content">
+          <h4>Measurement &amp; Transition</h4>
+          <p style="margin: 0">
+            Attribution continuity risk and MMM/geo-holdout suitability identify 'Prime' holdout states (safe for geo
+            experiments) and 'MMM-only' anchors (NY, NJ, MA — where holding out media could destabilize the business).
+            Channel bias labels pre-align the team on CTV + ecosystem first, CRM-led, or search/affiliate heavy before
+            platform planning.
+          </p>
+        </div>
+      </div>
+
+      <div class="workflow-step">
+        <div class="step-number">4</div>
+        <div class="step-content">
+          <h4>Conversation Queue</h4>
+          <p style="margin: 0">
+            The prototype surfaces 5–6 states that combine scale, ecosystem leverage, high tax, and PMG handoff risk —
+            IL, NY, PA, MA, NJ. That becomes the exec agenda: "These are the states we must align on today."
+          </p>
+        </div>
+      </div>
+
+      <div class="dark-box">
+        <p>
+          "Instead of twelve different decks, we walk into the room with one view of the 51 jurisdictions, filtered to
+          your planning question, and we make explicit tradeoffs in 20 minutes."
+        </p>
+      </div>
+    </div>
+
+    <hr class="section-divider">
+
+    <!-- SECTION 04: PROOF -->
+    <div id="proof" class="section">
+      <span class="section-label">04 — Proof of System Building</span>
+      <h2>How this maps to the three things you said you need</h2>
+      <p style="color: #666; margin-bottom: 24px">
+        This is the jump from good operator to system builder — demonstrated with a Fanatics-specific asset, not abstract claims.
+      </p>
+
+      <div class="grid-3">
+        <div class="card border-left-blue">
+          <h4>You need someone who can bring it in-house</h4>
+          <p>
+            The prototype bakes PMG handoff risk and geo-holdout readiness directly into the state view. PMG's
+            institutional knowledge is gradually codified into a Fanatics-owned framework — so your future in-house
+            team owns decisions on where to test, how aggressive to be in high-tax states, and how to read ecosystem
+            leverage without PMG as the system of record.
+          </p>
+        </div>
+        <div class="card border-left-green">
+          <h4>You need someone who can tell a clear story upwards</h4>
+          <p>
+            Finance, presidents, and CMO work from one frame — tax, handle, promo, ecosystem, and measurement risk on
+            one table. The presets are built around your questions, answered in your language: 'Where are we potentially
+            overpaying for organic converters?' / 'Where should we anchor MMM calibration?' / 'High-tax governance
+            watchlist' / 'Where can we get more creative?'
+          </p>
+        </div>
+        <div class="card border-left-purple">
+          <h4>You need a leader who can manage at scale</h4>
+          <p>
+            This is not channel tweaks. It is the operating framework for how your whole team thinks about states,
+            measurement, and experimentation — so a $300M budget can be deployed coherently. It is explicitly designed
+            to be opened before state-level budget planning conversations so your pod leads, channel owners, and
+            commercial finance start from the same foundation.
+          </p>
+        </div>
+      </div>
+
+      <div class="blue-box" style="margin-top: 32px; border-left: 4px solid #007bff; background: #f8f9fa">
+        <p style="margin: 0; font-weight: 500; font-size: 15px; color: #333">
+          "We tension each state across governance (tax band), growth (handle tier, promo environment, ecosystem
+          leverage), and measurement (MMM vs holdout), then hand you a ranked conversation queue instead of a 60-page deck."
+        </p>
+      </div>
+    </div>
+
+    <div class="footer">
+      <p><strong>FBG State Planning Prototype · Scaffolding layer · Not a commercial model</strong></p>
+      <p>
+        Prototype caveat: This document shows structural decision logic until live budget, CAC, payback, promo, and
+        ecosystem-baseline inputs (FanGraph, AppsFlyer/Snowflake, Christjan's commercial model) are connected.
+      </p>
+      <p style="margin-top: 16px">© 2026 Fanatics Betting &amp; Gaming. Confidential.</p>
+    </div>
+  
+
+</body></html>
